@@ -1,2 +1,3 @@
-*.html linguist-documentation
-scripts/build_html_doc.py linguist-documentation
+*.html linguist-documentation linguist-detectable=false
+*.i linguist-generated=true linguist-detectable=false
+scripts/build_html_doc.py linguist-documentation linguist-detectable=false
