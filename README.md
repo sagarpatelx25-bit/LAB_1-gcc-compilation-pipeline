@@ -8,18 +8,18 @@
 [![Documentation: HTML](https://img.shields.io/badge/Documentation-HTML%20Report-blue.svg)](LAB_1_GCC_Compilation_Pipeline_Documentation.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A rigorous, production-grade systems reference dissecting the **four fundamental phases of GCC compilation**: **Preprocessing**, **Compilation**, **Assembly**, and **Linking**, concluding with OS runtime binary execution.
+My lab notes covering the **four fundamental phases of GCC compilation**: **Preprocessing**, **Compilation**, **Assembly**, and **Linking**, concluding with OS runtime binary execution.
 
 ---
 
-## 📑 Lab Documentation Quick Links
+## Lab Documentation Quick Links
 * **Official PDF Guide:** [GCC_Compilation_Process_Step_by_Step_Guide.pdf](GCC_Compilation_Process_Step_by_Step_Guide.pdf)
 * **Comprehensive Web Report:** [LAB_1_GCC_Compilation_Pipeline_Documentation.html](LAB_1_GCC_Compilation_Pipeline_Documentation.html)
 * **Technical Markdown Documentation:** [LAB_1_GCC_Compilation_Pipeline_Documentation.md](LAB_1_GCC_Compilation_Pipeline_Documentation.md)
 
 ---
 
-## 📌 Executive Summary & Lab Summarization (LAB 1)
+## Lab 1 Summary
 
 ### 1. Lab Purpose & High-Level Summary
 The primary objective of **LAB 1** is to understand that a C compiler does not translate source code into an executable in a single monolithic step. Instead, the **GNU Compiler Collection (GCC)** drives a modular 4-stage pipeline: **Preprocessing (`cpp`)**, **Compilation (`cc1`)**, **Assembly (`as`)**, and **Linking (`ld`)**. By isolating each stage using specific compiler flags (`-E`, `-S`, `-c`), systems programmers gain visibility into header expansion, assembly mnemonic generation, machine code encoding, symbol table management, and executable linking.
@@ -28,7 +28,7 @@ The primary objective of **LAB 1** is to understand that a C compiler does not t
 
 | Stage # | Stage Name | Internal Tool | GCC Command / Flag | Input File | Output File | Representation | Primary Responsibility |
 |---|---|---|---|---|---|---|---|
-| **0** | **Source Code** | Editor | `cat main.c` | — | `main.c` | High-level C text | Human-readable program logic written in C. |
+| **0** | **Source Code** | Editor | `cat main.c` | - | `main.c` | High-level C text | Human-readable program logic written in C. |
 | **1** | **Preprocessing** | Preprocessor (`cpp`) | `gcc -E main.c -o main.i` | `main.c` | `main.i` | Expanded C text | Expands `#include`, substitutes `#define` macros, removes comments, inserts linemarkers. |
 | **2** | **Compilation** | Compiler (`cc1`) | `gcc -S main.i -o main.s` | `main.i` | `main.s` | x86-64 Assembly text | Parses C syntax, builds AST, optimizes logic, emits target assembly mnemonics. |
 | **3** | **Assembly** | Assembler (`as`) | `gcc -c main.s -o main.o` | `main.s` | `main.o` | ELF Relocatable Object (Binary) | Encodes mnemonics into binary CPU opcodes; generates relocation & symbol tables. |
@@ -49,7 +49,7 @@ The primary objective of **LAB 1** is to understand that a C compiler does not t
 
 ---
 
-## 🏗️ Architecture Overview
+## Architecture Overview
 
 ```
                       [src/main.c]
@@ -81,11 +81,11 @@ The primary objective of **LAB 1** is to understand that a C compiler does not t
 
 ---
 
-## 📋 Quick Command Cheat Sheet
+## Quick Command Cheat Sheet
 
 | Phase | Input | Output | Primary GCC Command | Inspection Utility |
 |---|---|---|---|---|
-| **1. Source** | — | `main.c` | `cat src/main.c` | Editor / `cat` |
+| **1. Source** | - | `main.c` | `cat src/main.c` | Editor / `cat` |
 | **2. Preprocessing** | `main.c` | `main.i` | `gcc -E src/main.c -o main.i` | `head -n 30 main.i` |
 | **3. Compilation** | `main.i` | `main.s` | `gcc -S main.i -o main.s` | `cat main.s` |
 | **4. Assembly** | `main.s` | `main.o` | `gcc -c main.s -o main.o` | `objdump -d main.o` |
@@ -94,7 +94,7 @@ The primary objective of **LAB 1** is to understand that a C compiler does not t
 
 ---
 
-## 🔬 Practical Phase-by-Phase Walkthrough
+## Practical Phase-by-Phase Walkthrough
 
 ### Step 1: Original C Source Code
 * **Objective**: View the original source code.
@@ -162,7 +162,7 @@ The primary objective of **LAB 1** is to understand that a C compiler does not t
 
 ---
 
-## 🛠️ Build and Automation Commands
+## Build and Automation Commands
 
 ```bash
 # Run full automated pipeline across all 4 stages
@@ -186,5 +186,5 @@ make clean
 
 ---
 
-## 📄 License
+## License
 Released under the [MIT License](LICENSE).

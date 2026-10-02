@@ -62,7 +62,7 @@ html_content = f"""<!DOCTYPE html>
 </div>
 
 <div class="summary-box">
-  <h2 style="margin-top: 0; border-bottom: none; padding-bottom: 0; color: #0969da;">📌 Executive Summary &amp; Lab Summarization (LAB 1)</h2>
+  <h2 style="margin-top: 0; border-bottom: none; padding-bottom: 0; color: #0969da;">Lab 1 Summary</h2>
   <p>The primary objective of <strong>LAB 1</strong> is to dissect the modular compilation architecture executed by the <strong>GNU Compiler Collection (GCC)</strong>. Rather than performing a single opaque translation, GCC drives a pipeline of four distinct phases: <strong>Preprocessing</strong>, <strong>Compilation</strong>, <strong>Assembly</strong>, and <strong>Linking</strong>.</p>
   
   <table>
@@ -81,8 +81,8 @@ html_content = f"""<!DOCTYPE html>
       <tr>
         <td><strong>0. Source</strong></td>
         <td>Editor</td>
-        <td>—</td>
-        <td>—</td>
+        <td> - </td>
+        <td> - </td>
         <td><code>main.c</code></td>
         <td>Plain text</td>
         <td>Human-readable C code with functions, headers, and statements.</td>

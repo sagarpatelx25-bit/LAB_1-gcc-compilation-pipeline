@@ -1,5 +1,5 @@
 # LAB 1: GCC Compilation Pipeline: Step-by-Step Guide
-## Comprehensive Technical Report & Systems Documentation
+## Lab Notes and Technical Documentation
 
 **Course:** ST5039CMD Programming and Operating System  
 **Module:** C-Programming Basics / Integration and Process Concept (Lecture 2 & Lab 1)  
@@ -8,7 +8,7 @@
 
 ---
 
-## 📌 Executive Summary & Lab Summarization (LAB 1)
+## Lab 1 Summary
 
 ### 1. Lab Purpose & Overview
 The execution of high-level C programs is underpinned by a systematic multi-phase compilation architecture. The **GNU Compiler Collection (GCC)** executes four sequential, specialized stages: **Preprocessing (`cpp`)**, **Compilation (`cc1`)**, **Assembly (`as`)**, and **Linking (`ld`)**. This laboratory dissects each individual stage, isolating the intermediate representations (`.i`, `.s`, `.o`) to examine how human-written abstractions are transformed into machine-executable ELF binaries executed by the Linux kernel.
@@ -17,7 +17,7 @@ The execution of high-level C programs is underpinned by a systematic multi-phas
 
 | Stage | Sub-tool | GCC Flag | Input Extension | Output Extension | Output Nature | Core System Functionality |
 |---|---|---|---|---|---|---|
-| **0. Source Code** | Editor | — | — | `.c` | Plain Text | Author high-level program logic with functions, directives, and types. |
+| **0. Source Code** | Editor | - | - | `.c` | Plain Text | Author high-level program logic with functions, directives, and types. |
 | **1. Preprocessing** | `cpp` (C Preprocessor) | `-E` | `.c` | `.i` | Text (Expanded C) | Strips comments, expands `#define` macros, inlines header files (`#include`), emits line markers. |
 | **2. Compilation** | `cc1` (C Compiler Core) | `-S` | `.i` | `.s` | Text (x86-64 Assembly) | Lexical analysis, AST generation, semantic checks, register allocation, System V AMD64 ABI stack frames. |
 | **3. Assembly** | `as` (GNU Assembler) | `-c` | `.s` | `.o` | Binary (ELF Relocatable) | Translates assembly mnemonics into CPU opcodes; creates symbol tables and relocation placeholders. |
